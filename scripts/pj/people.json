@@ -1,0 +1,646 @@
+[
+ {
+  "id": "kriti_x",
+  "name": "Kriti Malhotra",
+  "gender": "female",
+  "age": 24,
+  "lives": "Delhi",
+  "language": "English",
+  "came_from": "An Instagram reel: 'Will you marry the one you love? Ask MyPanditji.' She tapped it at night.",
+  "life": "Works in HR at a Gurugram firm; together for three years with Aarav, who is from a different community; her parents have started showing her proposals.",
+  "on_her_mind": "Will I marry Aarav, and will my parents agree? When should we tell them? Is our match good?",
+  "astrology": "Half-believes; reads her horoscope on Instagram; would never wear a gemstone.",
+  "money": "Earns Rs 45,000 a month; pays for Spotify and Swiggy One; hates subscriptions she forgets to cancel.",
+  "birth": {
+   "date": "14 February 2002",
+   "time": "8:40 PM",
+   "place": "Delhi"
+  },
+  "family": [
+   {
+    "relation": "partner",
+    "name": "Aarav Menon",
+    "gender": "male",
+    "date": "3 June 2000",
+    "time": "6:15 AM",
+    "place": "Kochi"
+   }
+  ]
+ },
+ {
+  "id": "swati_x",
+  "name": "Swati Kulkarni",
+  "gender": "female",
+  "age": 31,
+  "lives": "Pune",
+  "language": "English",
+  "came_from": "Searched 'career astrology' on Google Play after a bad appraisal.",
+  "life": "Business analyst at an IT services company for six years; wants to move into product management; married, no children yet; her husband is supportive.",
+  "on_her_mind": "Is 2027 the year to switch? Product role or an MBA? Why do I keep getting passed over?",
+  "astrology": "Curious and sceptical; wants reasons, not predictions; reads the 'why'.",
+  "money": "Comfortable; buys courses on Udemy; will pay for something that saves her time if it is specific.",
+  "birth": {
+   "date": "9 August 1995",
+   "time": "4:20 AM",
+   "place": "Nagpur"
+  },
+  "family": []
+ },
+ {
+  "id": "nikita_x",
+  "name": "Nikita Sharma",
+  "gender": "female",
+  "age": 23,
+  "lives": "Jaipur",
+  "language": "Hinglish (Hindi in Roman letters, with English)",
+  "came_from": "An Instagram story from a friend who asked the app about her shaadi.",
+  "life": "Final-year MBA student; her parents have started looking for a match; a proposal has come from a family in Ajmer (Yash, an engineer); she wants a job first.",
+  "on_her_mind": "Meri shaadi kab hogi? Should I say yes to Yash or ask for two years? Will I get a good job in 2027?",
+  "astrology": "Believes in kundli matching because the family does; worried about being manglik.",
+  "money": "Pocket money Rs 3,000 a month; pays only small amounts by UPI; has never bought anything in an app.",
+  "birth": {
+   "date": "27 October 2003",
+   "time": "11:05 AM",
+   "place": "Jaipur"
+  },
+  "family": [
+   {
+    "relation": "friend (the proposal from Ajmer)",
+    "name": "Yash Agarwal",
+    "gender": "male",
+    "date": "19 April 1999",
+    "time": "7:50 PM",
+    "place": "Ajmer"
+   }
+  ]
+ },
+ {
+  "id": "harpreet_x",
+  "name": "Harpreet Kaur",
+  "gender": "female",
+  "age": 29,
+  "lives": "Ludhiana",
+  "language": "English",
+  "came_from": "A Facebook ad about 'settling abroad: what your chart says'.",
+  "life": "Teacher at a private school; engaged in her heart to Gurjot, who works in Toronto; her visa file was refused once; her mother wants her married by next year.",
+  "on_her_mind": "Will my Canada visa come through? When will Gurjot and I marry? Will I settle abroad?",
+  "astrology": "Her mother consults a jyotishi; she half-believes and wants timing.",
+  "money": "Earns Rs 30,000 a month and is saving for the visa; spends carefully but pays for things that feel concrete.",
+  "birth": {
+   "date": "2 January 1997",
+   "time": "9:30 PM",
+   "place": "Ludhiana"
+  },
+  "family": [
+   {
+    "relation": "partner",
+    "name": "Gurjot Singh Sandhu",
+    "gender": "male",
+    "date": "18 November 1994",
+    "time": "5:45 AM",
+    "place": "Jalandhar"
+   }
+  ]
+ },
+ {
+  "id": "deepak_x",
+  "name": "Deepak Yadav",
+  "gender": "male",
+  "age": 33,
+  "lives": "Indore",
+  "language": "Hindi",
+  "came_from": "Found it on Google Play while searching 'kundli karz se mukti' (freedom from debt).",
+  "life": "Sales job at a two-wheeler dealership; took a Rs 3 lakh personal loan for his sister's wedding; EMI is heavy; wife Pooja and a four-year-old son.",
+  "on_her_mind": "Karz kab utrega? Should I change jobs for more money? Is any remedy needed?",
+  "astrology": "Believer; does Hanuman Chalisa on Tuesdays; afraid of costly pujas.",
+  "money": "Tight; every rupee counted; would pay Rs 49 for a clear answer; suspicious of anything costly.",
+  "birth": {
+   "date": "23 March 1993",
+   "time": "2:10 PM",
+   "place": "Indore"
+  },
+  "family": [
+   {
+    "relation": "spouse",
+    "name": "Pooja Yadav",
+    "gender": "female",
+    "date": "5 September 1995",
+    "time": "10:30 AM",
+    "place": "Ujjain"
+   }
+  ]
+ },
+ {
+  "id": "meera_x",
+  "name": "Meera Iyer",
+  "gender": "female",
+  "age": 34,
+  "lives": "Mumbai",
+  "language": "English",
+  "came_from": "Asked ChatGPT for 'a Vedic astrology app that gives real answers', and it named MyPanditji.",
+  "life": "Architect; married to Karthik for five years; they have been trying for a baby and have just started IVF; her mother-in-law keeps suggesting pujas.",
+  "on_her_mind": "When is a child likely for us? Is a puja really needed? What does my chart say about this year?",
+  "astrology": "Raised with it, practical now; will listen but follows her doctor first.",
+  "money": "Well off; would pay well for something thoughtful; hates being exploited through fear.",
+  "birth": {
+   "date": "12 December 1991",
+   "time": "7:25 AM",
+   "place": "Chennai"
+  },
+  "family": [
+   {
+    "relation": "spouse",
+    "name": "Karthik Iyer",
+    "gender": "male",
+    "date": "30 July 1989",
+    "time": "11:40 PM",
+    "place": "Coimbatore"
+   }
+  ]
+ },
+ {
+  "id": "sangeeta_x",
+  "name": "Sangeeta Joshi",
+  "gender": "female",
+  "age": 44,
+  "lives": "Ahmedabad",
+  "language": "Hindi",
+  "came_from": "Her sister forwarded a Facebook post about kundli matching from home.",
+  "life": "Runs a small boutique; her daughter Khushi (24) is a CA; three proposals have come through relatives; her husband leaves this to her.",
+  "on_her_mind": "Which of the three boys suits Khushi best? Any Mangal or Nadi dosh? A good month for the sagai?",
+  "astrology": "Strong believer; matches every proposal with the family pandit (Rs 501 each).",
+  "money": "Comfortable; spends on family occasions without fuss; careful online; prefers paying once.",
+  "birth": {
+   "date": "4 April 1982",
+   "time": "6:00 AM",
+   "place": "Ahmedabad"
+  },
+  "family": [
+   {
+    "relation": "daughter",
+    "name": "Khushi Joshi",
+    "gender": "female",
+    "date": "16 January 2002",
+    "time": "3:35 PM",
+    "place": "Ahmedabad"
+   },
+   {
+    "relation": "friend (first proposal for Khushi)",
+    "name": "Parth Shah",
+    "gender": "male",
+    "date": "8 May 1999",
+    "time": "9:20 AM",
+    "place": "Vadodara"
+   },
+   {
+    "relation": "friend (second proposal for Khushi)",
+    "name": "Nirav Patel",
+    "gender": "male",
+    "date": "21 August 1998",
+    "time": "1:45 PM",
+    "place": "Surat"
+   },
+   {
+    "relation": "friend (third proposal for Khushi)",
+    "name": "Kunal Mehta",
+    "gender": "male",
+    "date": "2 February 2000",
+    "time": "11:30 PM",
+    "place": "Rajkot"
+   }
+  ]
+ },
+ {
+  "id": "tanvi_x",
+  "name": "Tanvi Desai",
+  "gender": "female",
+  "age": 27,
+  "lives": "Thane",
+  "language": "English",
+  "came_from": "Searched 'griha pravesh muhurat' on Google Play.",
+  "life": "Marketing executive; married a year to Rahul; they are buying their first flat (possession in February); her parents insist on the right griha pravesh day.",
+  "on_her_mind": "The best griha pravesh date in February or March? Is this flat lucky for us? When should we plan a baby?",
+  "astrology": "Mild believer; follows family customs; likes clear, practical answers.",
+  "money": "Stretched by the home loan, but will pay for the one thing that matters (the right day).",
+  "birth": {
+   "date": "30 March 1999",
+   "time": "12:50 PM",
+   "place": "Mumbai"
+  },
+  "family": [
+   {
+    "relation": "spouse",
+    "name": "Rahul Desai",
+    "gender": "male",
+    "date": "11 November 1996",
+    "time": "8:05 PM",
+    "place": "Surat"
+   }
+  ]
+ },
+ {
+  "id": "rohan_x",
+  "name": "Rohan Reddy",
+  "gender": "male",
+  "age": 27,
+  "lives": "Hyderabad",
+  "language": "English",
+  "came_from": "An Instagram ad: 'Your next two years, month by month'.",
+  "life": "Software engineer at a startup that just cut staff; has an offer from a bigger company; parents want him to marry next year.",
+  "on_her_mind": "Should I take the new offer now or wait? Will 2027 be good for money? When will I marry?",
+  "astrology": "Doesn't really believe; open to a second opinion when stressed; tests whether it is specific.",
+  "money": "Earns well; buys apps easily; a subscription only if he uses it weekly.",
+  "birth": {
+   "date": "6 May 1999",
+   "time": "10:10 PM",
+   "place": "Hyderabad"
+  },
+  "family": []
+ },
+ {
+  "id": "aman_x",
+  "name": "Aman Srivastava",
+  "gender": "male",
+  "age": 41,
+  "lives": "Lucknow",
+  "language": "Hindi",
+  "came_from": "A Facebook video on 'Sade Sati 2025 to 2032: what to do'.",
+  "life": "Clerk in a state government office; his transfer to Gorakhpur is pending; son Aditya (16) has board exams in March; mother unwell.",
+  "on_her_mind": "Is Sade Sati running for me? Will the transfer be stopped? How will Aditya's boards go? Any simple remedy?",
+  "astrology": "Firm believer; wears a blue sapphire a pandit gave him; reads the Hanuman Chalisa daily.",
+  "money": "Steady salary; careful; paid Rs 2,100 for a puja last year and regrets it; would pay for one clear plan.",
+  "birth": {
+   "date": "15 September 1985",
+   "time": "5:40 AM",
+   "place": "Lucknow"
+  },
+  "family": [
+   {
+    "relation": "son",
+    "name": "Aditya Srivastava",
+    "gender": "male",
+    "date": "1 March 2010",
+    "time": "4:15 PM",
+    "place": "Lucknow"
+   }
+  ]
+ },
+ {
+  "id": "anjali_f",
+  "name": "Anjali Verma",
+  "gender": "female",
+  "age": 27,
+  "lives": "Lucknow",
+  "language": "Hindi",
+  "came_for": "Kundli: her own birth chart",
+  "came_from": "Her mother forwarded a WhatsApp message: 'Free kundli banaiye, MyPanditji'.",
+  "life": "Primary school teacher. Her parents have started looking for a groom and keep asking for her kundli to send to families; she has never properly seen her own kundli.",
+  "on_their_mind": "Meri kundli mein kya hai? Koi dosh to nahi? Shaadi kab tak? Kundli sahi bani hai ya nahi?",
+  "astrology": "Believes, as her family does, but wants to understand it herself, not just hear 'sab theek hai'.",
+  "money": "Earns Rs 28,000 a month; careful; pays only for clear value; never a subscription.",
+  "worth_it": "She understands her own kundli in simple Hindi and gets a kundli she could forward on WhatsApp to a boy's family.",
+  "birth": {
+   "date": "6 November 1999",
+   "time": "5:50 AM",
+   "place": "Lucknow"
+  },
+  "family": []
+ },
+ {
+  "id": "rohit_f",
+  "name": "Rohit Bansal",
+  "gender": "male",
+  "age": 29,
+  "lives": "Chandigarh",
+  "language": "Hinglish",
+  "came_for": "Kundli Milan: matching his chart with the girl his family found",
+  "came_from": "His cousin said 'MyPanditji pe free milan ho jata hai, 36 gun dikhata hai'.",
+  "life": "Works at a bank. His family found a match, Simran Goyal from Ludhiana, through relatives; the roka is planned for next month. He liked Simran in two meetings. Both families want the guna score and the doshas checked first.",
+  "on_their_mind": "Kitne gun milte hain? Mangal dosh to nahi? Koi problem ho to upay kya hai? Kya ye result dono families ko dikha sakte hain?",
+  "astrology": "Not very religious, but his mother will not go ahead without matching.",
+  "money": "Comfortable; would pay a few hundred rupees for something both families trust; dislikes subscriptions.",
+  "worth_it": "A clear score and dosha check he can confidently show both families.",
+  "birth": {
+   "date": "17 July 1997",
+   "time": "9:10 AM",
+   "place": "Chandigarh"
+  },
+  "family": [
+   {
+    "relation": "proposed match",
+    "name": "Simran Goyal",
+    "gender": "female",
+    "date": "2 February 1999",
+    "time": "11:45 PM",
+    "place": "Ludhiana"
+   }
+  ]
+ },
+ {
+  "id": "pooja_f",
+  "name": "Pooja Sharma",
+  "gender": "female",
+  "age": 36,
+  "lives": "Jaipur",
+  "language": "Hindi",
+  "came_for": "Horoscope: her daily rashifal",
+  "came_from": "Saw an ad: 'Aaj ka rashifal, aapki kundli se'.",
+  "life": "Homemaker; her husband runs a garment shop; two children in school. Reads the newspaper rashifal every morning with her tea.",
+  "on_their_mind": "Aaj ka din kaisa rahega? Is hafte pati ke kaam mein kuch achha hoga? Bachchon ki padhai?",
+  "astrology": "Believes in a gentle, daily way; likes a positive start to the day. She reads Kanya in the paper, because her name starts with 'Pu'; as far as she knows, that is her rashi.",
+  "phone": "Uses WhatsApp and YouTube every day; types slowly in Hinglish; likes big buttons and simple words.",
+  "money": "Household budget; would not pay for a daily horoscope; might pay Rs 49 once if something feels very personal.",
+  "worth_it": "A short, personal daily horoscope she would open every morning instead of the newspaper.",
+  "birth": {
+   "date": "12 May 1990",
+   "time": "around 7 in the evening (not sure of the exact time)",
+   "place": "Jaipur"
+  },
+  "family": []
+ },
+ {
+  "id": "riya_f",
+  "name": "Riya Kapoor",
+  "gender": "female",
+  "age": 21,
+  "lives": "Bengaluru",
+  "language": "English",
+  "came_for": "Tarot",
+  "came_from": "An Instagram reel of a tarot pull: 'Pick a card: he's thinking of you'.",
+  "life": "Final-year B.Com student; campus placements are next month; has a crush on a classmate, Aditya, who replies late.",
+  "on_their_mind": "Does Aditya like me? Will I get placed at a good company? What should I focus on this month?",
+  "astrology": "More fun than belief; loves the look of tarot; screenshots readings she likes.",
+  "money": "Pocket money Rs 5,000 a month; Rs 49 is fine if it is fun; never a subscription.",
+  "worth_it": "A reading that speaks to her situation and is pretty enough to share.",
+  "birth": {
+   "date": "3 September 2005",
+   "time": "2:30 PM",
+   "place": "New Delhi"
+  },
+  "family": []
+ },
+ {
+  "id": "arjun_f",
+  "name": "Arjun Yadav",
+  "gender": "male",
+  "age": 22,
+  "lives": "Indore",
+  "language": "Hinglish",
+  "came_for": "Palm reading: from a photo of his own palm",
+  "came_from": "A YouTube short: 'Apni hatheli ki photo daalo, AI padhega'.",
+  "life": "Finished B.Com last year; preparing for bank exams and applying for jobs; the family expects him to settle soon; anxious.",
+  "on_their_mind": "Naukri kab lagegi? Government job ka chance hai? Life line aur career line kya kehti hai?",
+  "astrology": "Half-believes; curious since a relative read his hand when he was a child.",
+  "money": "No income; Rs 200 a week from home; would pay Rs 49 only if the free part is really good.",
+  "photos": "Your gallery has two photos of your own palms, taken today: your left palm (a hand over a black laptop, a striped cloth on the right) and your right palm (a hand on an orange towel in front of a laptop). The other pictures in the gallery are not yours.",
+  "worth_it": "A reading that clearly looks at the lines in HIS photo, not generic text.",
+  "birth": {
+   "date": "21 January 2004",
+   "time": "6:20 AM",
+   "place": "Indore"
+  },
+  "family": []
+ },
+ {
+  "id": "nandini_f",
+  "name": "Nandini Rao",
+  "gender": "female",
+  "age": 24,
+  "lives": "Pune",
+  "language": "English",
+  "came_for": "Face reading: from a photo of her own face",
+  "came_from": "A friend sent her a link: 'This app reads your face, try it'.",
+  "life": "Joined an IT company as a junior UX designer two months ago; nervous about her probation review; lives in a PG.",
+  "on_their_mind": "What does my face say about my nature? Am I suited to a creative career? How do others see me?",
+  "astrology": "Curious and sceptical; enjoys personality readings more than predictions. A little uneasy about uploading her face; wants to know where the photo goes before she sends it.",
+  "money": "Earns Rs 45,000 a month; spends on experiences; would pay Rs 49-99 if it feels insightful.",
+  "photos": "Your gallery has one photo of your own face: you in a floral top, hands near your ears, a green background. The other pictures in the gallery are not yours.",
+  "worth_it": "A reading that clearly describes HER features in the photo and says something true about her.",
+  "birth": {
+   "date": "28 April 2002",
+   "time": "10:15 AM",
+   "place": "Hyderabad"
+  },
+  "family": []
+ },
+ {
+  "id": "suresh_f",
+  "name": "Suresh Agarwal",
+  "gender": "male",
+  "age": 48,
+  "lives": "Kanpur",
+  "language": "Hindi",
+  "came_for": "A pandit ji of his own, who knows his kundli and his family, the way Shukla ji did",
+  "came_from": "His nephew installed it and said 'Chacha, isme apna pandit milta hai'.",
+  "life": "Runs a hardware shop. For 15 years he saw Pandit Shukla ji every month; Shukla ji passed away last year. Wants someone who knows his kundli and his family.",
+  "on_their_mind": "Mera apna pandit ji mil sakta hai jo meri kundli yaad rakhe? Naya godown kab lena? Beti ki shaadi ka muhurat.",
+  "astrology": "Strong believer; daily puja; trusts a person more than an app.",
+  "money": "Gave Shukla ji Rs 500-1,100 dakshina a visit, as he felt. A fixed monthly fee to an app is new to him; he would pay monthly only once he believes this pandit knows him.",
+  "phone": "Uses WhatsApp and YouTube; types slowly, Hindi words in English letters; would rather call than type.",
+  "worth_it": "It feels like a real pandit who knows him, at a fair price.",
+  "birth": {
+   "date": "14 August 1978",
+   "time": "4:40 AM",
+   "place": "Kanpur"
+  },
+  "family": [
+   {
+    "relation": "daughter",
+    "name": "Kavya Agarwal",
+    "gender": "female",
+    "date": "9 March 2003",
+    "time": "1:10 PM",
+    "place": "Kanpur"
+   }
+  ]
+ },
+ {
+  "id": "kamla_f",
+  "name": "Kamla Devi",
+  "gender": "female",
+  "age": 58,
+  "lives": "Patna",
+  "language": "Hindi",
+  "came_for": "To talk to a pandit ji, not type",
+  "came_from": "Her son Rakesh installed it and said 'Maa, isme pandit ji se baat kar sakti ho'.",
+  "life": "A widow living with her son's family; reads slowly on the phone; uses WhatsApp voice notes; worried about her son's health and job.",
+  "on_their_mind": "Pandit ji se baat karni hai: bete ki sehat, ghar mein shanti. Theek se likhna nahi aata.",
+  "astrology": "Deep believer; keeps fasts.",
+  "money": "Her son gave her Rs 500 to use; careful with it.",
+  "phone": "Reads Hindi slowly and cannot read English. Types only a few words at a time in Hinglish, with spelling slips. Would press a mic if she saw one. If a screen needs a lot of typing, she stops and waits for Rakesh.",
+  "worth_it": "She finds how to talk to a pandit, understands in Hindi what it costs per minute before it starts, and gets to the call without much typing.",
+  "birth": {
+   "date": "10 January 1968",
+   "time": "not known (around sunrise, her mother said)",
+   "place": "Ara, Bihar"
+  },
+  "family": []
+ },
+ {
+  "id": "neha_f",
+  "name": "Neha Joshi",
+  "gender": "female",
+  "age": 31,
+  "lives": "Mumbai",
+  "language": "English",
+  "came_for": "Reports: a full career report to keep",
+  "came_from": "A Google search: 'detailed career astrology report PDF'.",
+  "life": "Marketing manager at a fintech; weighing a move to Bengaluru or an MBA abroad; likes data and documents.",
+  "on_their_mind": "What does my chart say about my career over the next three years? Is 2027 good for a switch? Abroad or India?",
+  "astrology": "Rational; likes structure; wants a reason for every claim.",
+  "money": "Earns well; will pay Rs 200-500 for a report that looks thorough and personal.",
+  "worth_it": "A report clearly about her chart, with specific dates, worth keeping.",
+  "birth": {
+   "date": "19 November 1995",
+   "time": "11:05 PM",
+   "place": "Nashik"
+  },
+  "family": []
+ },
+ {
+  "id": "sneha_f",
+  "name": "Sneha Iyer",
+  "gender": "female",
+  "age": 27,
+  "lives": "Chennai",
+  "language": "English",
+  "came_for": "A small daily reading for her and Karthik together, like the Instagram page said",
+  "came_from": "A wedding-planning Instagram page recommended it: 'a daily line for couples'.",
+  "life": "Married Karthik four months ago; both work in IT; small fights about chores; wants a cute daily ritual together.",
+  "on_their_mind": "Something small to read with Karthik every day. How is today for us? A good weekend this month for a short trip?",
+  "astrology": "Light belief; a traditional family, but she treats it as fun.",
+  "money": "Comfortable; small amounts are fine; dislikes subscriptions.",
+  "worth_it": "A daily couple line worth sending to her husband, set up in a minute.",
+  "birth": {
+   "date": "8 August 1999",
+   "time": "7:45 AM",
+   "place": "Chennai"
+  },
+  "family": [
+   {
+    "relation": "husband",
+    "name": "Karthik Subramanian",
+    "gender": "male",
+    "date": "22 October 1996",
+    "time": "5:30 PM",
+    "place": "Madurai"
+   }
+  ]
+ },
+ {
+  "id": "govind_f",
+  "name": "Govind Mishra",
+  "gender": "male",
+  "age": 62,
+  "lives": "Varanasi",
+  "language": "Hindi",
+  "came_for": "Panchang: today's tithi, nakshatra and rahu kaal",
+  "came_from": "His grandson set it up: 'Dadaji, roz ka panchang isme dekh lijiye'.",
+  "life": "Retired railway clerk; does puja every morning; used to read the printed panchang; weak eyesight, needs large text.",
+  "on_their_mind": "Aaj kaun si tithi hai? Rahu kaal kab hai? Agli ekadashi kab hai? Is mahine shubh din?",
+  "astrology": "Very traditional; knows the terms well; will notice any mistake.",
+  "phone": "Reads Hindi; needs large text; types very little; gives up on small grey text.",
+  "money": "Pension; would not pay for a panchang; maybe for a puja muhurat.",
+  "worth_it": "A correct panchang for Varanasi, quick to find every morning, in Hindi.",
+  "birth": {
+   "date": "5 March 1964",
+   "time": "3:00 AM",
+   "place": "Varanasi"
+  },
+  "family": []
+ },
+ {
+  "id": "karan_f",
+  "name": "Karan Mehta",
+  "gender": "male",
+  "age": 33,
+  "lives": "Delhi",
+  "language": "English",
+  "came_for": "Numerology: a name number for his company",
+  "came_from": "A founders' WhatsApp group: 'use numerology for your brand name'.",
+  "life": "Ex-consultant starting a coffee brand; shortlisted names Brewnest, KaapiKraft and Daily Grind Co.; registration is next week.",
+  "on_their_mind": "Which name has the best number? What is my own birth number? A lucky date for the launch?",
+  "astrology": "Sceptical, but his mother and one investor care about it.",
+  "money": "Will pay Rs 100-500 if it helps him decide quickly.",
+  "worth_it": "A clear comparison of his three names, with reasons, fast.",
+  "birth": {
+   "date": "30 June 1993",
+   "time": "8:25 AM",
+   "place": "New Delhi"
+  },
+  "family": []
+ },
+ {
+  "id": "lakshmi_f",
+  "name": "Lakshmi Reddy",
+  "gender": "female",
+  "age": 41,
+  "lives": "Hyderabad",
+  "language": "English",
+  "came_for": "Muhurat: a griha pravesh date",
+  "came_from": "A Google search: 'griha pravesh muhurat December 2026'.",
+  "life": "Bank officer; a new flat in Gachibowli is ready in December; her husband and in-laws want a proper muhurat; the priest asks Rs 2,100 for a date.",
+  "on_their_mind": "The best griha pravesh date in December or January? A morning time? Which days to avoid?",
+  "astrology": "Follows traditions for the family; wants it right. Her mother-in-law says nothing auspicious happens in Dhanurmasam (mid-December to Sankranti).",
+  "money": "Will pay Rs 99-299 for a dependable date.",
+  "worth_it": "Two or three good dates with times she can confirm with her priest.",
+  "birth": {
+   "date": "15 February 1985",
+   "time": "6:50 PM",
+   "place": "Warangal"
+  },
+  "family": [
+   {
+    "relation": "husband",
+    "name": "Srinivas Reddy",
+    "gender": "male",
+    "date": "2 December 1980",
+    "time": "7:10 AM",
+    "place": "Hyderabad"
+   }
+  ]
+ },
+ {
+  "id": "manoj_f",
+  "name": "Manoj Tiwari",
+  "gender": "male",
+  "age": 39,
+  "lives": "Bhopal",
+  "language": "Hindi",
+  "came_for": "Gemstone: should he wear the neelam",
+  "came_from": "A Facebook ad: 'Ratna pehenne se pehle apni kundli se poochhiye'.",
+  "life": "Sales manager at a pharma company; missed targets two quarters running; a pandit at a temple told him to wear a Rs 20,000 neelam (blue sapphire); his wife worries about the cost and the risk.",
+  "on_their_mind": "Neelam pehnun ya nahi? Meri kundli ke hisaab se kaunsa ratna sahi hai? Koi sasta vikalp?",
+  "astrology": "Believes, but has heard that neelam can backfire; wants a second opinion.",
+  "money": "Middle income; Rs 20,000 is a lot; would pay Rs 49-99 once the free part shows it really read his chart.",
+  "worth_it": "A clear yes or no on neelam for his chart, with the reason and a safer option.",
+  "birth": {
+   "date": "2 December 1986",
+   "time": "1:35 PM",
+   "place": "Bhopal"
+  },
+  "family": []
+ },
+ {
+  "id": "deepa_f",
+  "name": "Deepa Gupta",
+  "gender": "female",
+  "age": 44,
+  "lives": "Gurugram",
+  "language": "English",
+  "came_for": "Vastu: checking the house she is buying",
+  "came_from": "Her property agent said 'buyers check vastu on apps now'.",
+  "life": "HR director; buying a ground-floor independent floor with a front lawn in Gurugram; the token payment is due next week; her mother insists on vastu.",
+  "on_their_mind": "Is this house good by vastu? Are the kitchen and the master bedroom in the right place? What can be fixed without breaking walls?",
+  "astrology": "Practical; follows vastu for her mother; dislikes fear.",
+  "money": "Comfortable; would pay Rs 99-499 for a clear vastu check.",
+  "photos": "Your gallery has the floor plan of the house you are buying: a coloured drawing with a front lawn, a porch, a drawing room, a dining area, a kitchen, two bedrooms and two toilets. The agent says the front (the lawn side) faces east. The other pictures in the gallery are not yours.",
+  "worth_it": "Clear room-by-room feedback on this exact plan, and simple fixes.",
+  "birth": {
+   "date": "11 September 1982",
+   "time": "9:30 AM",
+   "place": "New Delhi"
+  },
+  "family": []
+ }
+]

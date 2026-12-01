@@ -60,6 +60,8 @@ if [ -n "${NETWORK:-}" ]; then
     fi
   fi
 fi
+# MyPanditji testers (pj_*): a fresh phone for this person, then the tester kit (scripts/pj/setup_phone.sh)
+case "$PERSONA" in pj_*) bash scripts/pj/setup_phone.sh || exit 1 ;; esac
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
@@ -100,7 +102,7 @@ export ECR_REAL_ADB
 # The app under test writes the text this agent reads, so a tool grant is a trust boundary.
 # Read is the files the briefs name (not the workspace: .git/config holds a token), writes stay
 # in results/. No `cat`: Read covers the same files.
-ALLOWED="Bash(adb:*),Bash(python3 scripts/android/screen.py:*),Bash(python3 scripts/android/type.py:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(AGENT_BRIEF.md),Read(briefs/**),Read(personas.json),Read(bug_report.md),Read(results/**),Write(./results/**),Edit(./results/**)"
+ALLOWED="Bash(adb:*),Bash(python3 scripts/android/screen.py:*),Bash(python3 scripts/android/type.py:*),Bash(python3 scripts/pj/testerkit.py pay:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(AGENT_BRIEF.md),Read(briefs/**),Read(personas.json),Read(bug_report.md),Read(results/**),Write(./results/**),Edit(./results/**)"
 SETTINGS="Device: ${DEVICE}, font scale x${FONT_SCALE:-1.0}, theme ${THEME:-light}${A11Y}, language $LOCALE."
 CODE=0
 case "${MAP:-none}" in

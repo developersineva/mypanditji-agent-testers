@@ -214,5 +214,255 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "pj_kriti",
+    "source_id": "kriti_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [28.6139, 77.209],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_swati",
+    "source_id": "swati_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [18.5204, 73.8567],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_nikita",
+    "source_id": "nikita_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [26.9124, 75.7873],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_harpreet",
+    "source_id": "harpreet_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [30.901, 75.8573],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_deepak",
+    "source_id": "deepak_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [22.7196, 75.8577],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_meera",
+    "source_id": "meera_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [19.076, 72.8777],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_sangeeta",
+    "source_id": "sangeeta_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [23.0225, 72.5714],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_tanvi",
+    "source_id": "tanvi_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [19.2183, 72.9781],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_rohan",
+    "source_id": "rohan_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [17.385, 78.4867],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_aman",
+    "source_id": "aman_x",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [26.8467, 80.9462],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_anjali",
+    "source_id": "anjali_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [26.8467, 80.9462],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_rohit",
+    "source_id": "rohit_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [30.7333, 76.7794],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_pooja",
+    "source_id": "pooja_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [26.9124, 75.7873],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_riya",
+    "source_id": "riya_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [12.9716, 77.5946],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_arjun",
+    "source_id": "arjun_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [22.7196, 75.8577],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_nandini",
+    "source_id": "nandini_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [18.5204, 73.8567],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_suresh",
+    "source_id": "suresh_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [26.4499, 80.3319],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_kamla",
+    "source_id": "kamla_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [25.5941, 85.1376],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_neha",
+    "source_id": "neha_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [19.076, 72.8777],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_sneha",
+    "source_id": "sneha_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [13.0827, 80.2707],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_govind",
+    "source_id": "govind_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [25.3176, 82.9739],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_karan",
+    "source_id": "karan_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [28.6139, 77.209],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_lakshmi",
+    "source_id": "lakshmi_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [17.385, 78.4867],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_manoj",
+    "source_id": "manoj_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [23.2599, 77.4126],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_deepa",
+    "source_id": "deepa_f",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [28.4595, 77.0266],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
   }
 ]

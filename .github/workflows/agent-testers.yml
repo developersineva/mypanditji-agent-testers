@@ -162,6 +162,7 @@ jobs:
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
+          GH_TOKEN: ${{ github.token }}   # MyPanditji: android_build downloads the APK from a release of this private repo (contents: read)
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
@@ -353,6 +354,10 @@ jobs:
           APP_SOURCE: ${{ inputs.source_repo || github.repository }}
           APP_REF: ${{ inputs.ref }}
           APP_COMMIT: ${{ needs.build-android.outputs.app_commit }}
+          # MyPanditji (pj_* personas only, see scripts/pj/): the test kit's address, the app's public anon key and the kit's secret
+          PJ_SUPABASE_URL: ${{ startsWith(matrix.persona, 'pj_') && secrets.PJ_SUPABASE_URL || '' }}
+          PJ_SUPABASE_ANON_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.PJ_SUPABASE_ANON_KEY || '' }}
+          TESTER_KIT_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.TESTER_KIT_KEY || '' }}
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
