@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Live view of this phone, for the founder to WATCH it: a small page with the emulator's screen (scripts/pj/liveview.py) behind a
-# Cloudflare quick tunnel, under a random path nobody can guess. Started by scripts/pj/setup_phone.sh, waits at most ~40 s for the
+# Cloudflare quick tunnel, under a random path nobody can guess. Started by scripts/pj/setup_phone.sh, waits at most ~90 s for the
 # tunnel, prints the address ONCE, then everything keeps running in the background until the job ends.
 # Any failure here is a warning: the test goes on without a live view.
 # cloudflared: the official release, a pinned version, checked against its SHA-256 before it is run.
@@ -19,21 +19,27 @@ chmod +x "$BIN"
 TOKEN=$(openssl rand -hex 16)   # 32 hex characters
 PORT=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])') || warn "no free port"
 # The page and the tunnel live in one background group: when the page stops (emulator gone, or 3 hours), the tunnel is closed too.
+# --protocol http2 (TCP) and --edge-ip-version 4: a runner has no IPv6, and QUIC (UDP) is the first thing a locked-down network drops.
 (
   python3 scripts/pj/liveview.py "$PORT" "$TOKEN" "$PERSONA" >>"$LOGF" 2>&1 &
   PAGE=$!
-  "$BIN" tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" >"$DIR/tunnel.log" 2>&1 &
+  "$BIN" tunnel --no-autoupdate --protocol http2 --edge-ip-version 4 --url "http://127.0.0.1:$PORT" >"$DIR/tunnel.log" 2>&1 &
   TUN=$!
-  wait "$PAGE"; kill "$TUN" 2>/dev/null
+  wait "$PAGE"; echo "liveview.py stopped (exit $?)" >>"$LOGF"; kill "$TUN" 2>/dev/null
 ) >/dev/null 2>&1 &
 
 URL=""
-for _ in $(seq 1 20); do
+for _ in $(seq 1 45); do   # up to 90 seconds
   sleep 2
   URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$DIR/tunnel.log" 2>/dev/null | head -1)
   [ -n "$URL" ] && break
 done
-[ -n "$URL" ] || warn "the tunnel did not come up in 40 seconds"
+if [ -z "$URL" ]; then
+  # Say why, in the job log. cloudflared's own log holds no secret (the page's token is never in it).
+  echo "---- cloudflared log (last 20 lines) ----"; tail -n 20 "$DIR/tunnel.log" 2>/dev/null || echo "(no log)"
+  echo "---- live view page log (last 5 lines) ----"; tail -n 5 "$LOGF" 2>/dev/null || echo "(no log)"
+  warn "the tunnel did not come up in 90 seconds"
+fi
 {
   echo "================ LIVE VIEW for $PERSONA ================"
   echo "$URL/$TOKEN/"

@@ -152,4 +152,5 @@ if [ "${REPLAY_PATH:-false}" = true ]; then
     [ -f "$d/trace.json" ] && { python3 scripts/ecr_replay.py "$d" --ecr .ecr --persona "$PERSONA" || true; }   # never fails the run
   done
 fi
+case "$PERSONA" in pj_*) touch "results/$PERSONA/watch.stop" ;; esac   # MyPanditji: stops the tagger loop (scripts/pj/testerkit.py watch)
 echo "Agent finished (exit $CODE), $(find "results/$PERSONA" -type f | wc -l) files"

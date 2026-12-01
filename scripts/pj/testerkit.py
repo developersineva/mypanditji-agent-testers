@@ -89,11 +89,15 @@ def tag():
 
 
 def watch():
+    print("tagger: waiting for the guest to appear", flush=True)
+    stop = os.path.join(OUT, "watch.stop")  # run_agent.sh makes it when the agent is done: the step must not wait for this loop
     for _ in range(400):  # about 40 minutes: a visit is shorter
-        if tag():
+        if os.path.exists(stop):
+            return
+        if tag():  # prints "guest tagged <id>" once
             return
         time.sleep(6)
-    print("watch: no guest tagged in 40 minutes", flush=True)
+    print("tagger: no guest tagged in 40 minutes", flush=True)
 
 
 def pay(price):

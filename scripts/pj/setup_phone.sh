@@ -57,7 +57,9 @@ done
 python3 scripts/pj/make_task.py || exit 1
 
 # 6: tag the guest as a test account the moment it exists (the new app makes it only after the opening pages: language, topic, pandit)
-nohup python3 scripts/pj/testerkit.py watch >> "results/$PERSONA/watch.log" 2>&1 &
-# 7: the live view, for the founder to watch this phone (never blocks for more than a minute, never fails the run)
-[ -n "${PJ_NO_LIVEVIEW:-}" ] || timeout 60 bash scripts/pj/liveview.sh || true   # the tests set PJ_NO_LIVEVIEW
+rm -f "results/$PERSONA/watch.stop"
+# its lines ("guest tagged ...") go to the job log as well as to results/<id>/watch.log; run_agent.sh stops it at the end
+( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
+# 7: the live view, for the founder to watch this phone (never blocks for more than two minutes, never fails the run)
+[ -n "${PJ_NO_LIVEVIEW:-}" ] || timeout 120 bash scripts/pj/liveview.sh || true   # the tests set PJ_NO_LIVEVIEW
 echo "pj setup done for $PERSONA ($SRC)"
