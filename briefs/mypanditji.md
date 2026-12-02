@@ -94,5 +94,10 @@ notes file has these parts:
 7. **Scorecard for this visit**: one line each, 0 to 10 and why: ease of use, look and feel, answers, the features you used,
    money, trust, and overall (would you pay Rs 499 or more, would you come back tomorrow). If your person has a `came_for`
    line, add one more line before overall: **the thing I came for** (0 to 10): did it do what you opened the app for?
+8. **What would make it a 9 or 10 for me** (under this heading: `## 8. What would make it a 9 or 10 for me`): the 1 to 3 changes
+   that would raise your overall score to 9 or 10, most important first. Write each in your own words, as this person, and make it
+   concrete: what you would see on the screen or be able to do, and where (not "make it better"). After each, say how much it
+   would lift your overall score (for example "from 6 to 8"). If your task says this is a later visit, start this part with one
+   line: is the change you asked for last time there now (yes, partly or no), with the picture number.
 
 Be honest, not polite. Real people give up on apps quickly, and the people who made this one want to know exactly why.
