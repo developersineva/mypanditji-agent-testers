@@ -164,7 +164,7 @@ jobs:
           ARTIFACT: ${{ inputs.apk_path }}
           GH_TOKEN: ${{ github.token }}   # MyPanditji: android_build downloads the encrypted APK from a release of this repo (contents: read)
           # MyPanditji: only a custom android_build (scripts/pj/fetch_apk.sh) gets the passphrase; an automatic build of someone's source never does
-          ARTIFACT_PASSPHRASE: ${{ inputs.android_build != '' && secrets.ARTIFACT_PASSPHRASE || '' }}
+          PJ_APK_KEY: ${{ inputs.android_build != '' && secrets.PJ_APK_KEY || '' }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it

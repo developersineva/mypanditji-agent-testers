@@ -265,7 +265,7 @@ class PjTests(unittest.TestCase):
         if not shutil.which("openssl"):
             self.skipTest("no openssl")
         pw = "pass-" + "z" * 24
-        env = self.gh_env(ARTIFACT_PASSPHRASE=pw)
+        env = self.gh_env(PJ_APK_KEY=pw)
         apk = self.make_apk().as_posix()
         out = subprocess.run([self.bash(), "scripts/pj/upload_apk.sh", "pj-apk-test", apk], cwd=self.work, env=env, capture_output=True, text=True, timeout=60)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
@@ -274,7 +274,7 @@ class PjTests(unittest.TestCase):
         self.assertIn("app.apk.enc", call)
         self.assertNotIn(".apk", call.replace("app.apk.enc", ""))  # no plain .apk is attached
         self.assertNotIn(pw, out.stdout + out.stderr + call)
-        refused = subprocess.run([self.bash(), "scripts/pj/upload_apk.sh", "t", apk], cwd=self.work, env=dict(env, ARTIFACT_PASSPHRASE=""), capture_output=True, text=True, timeout=30)
+        refused = subprocess.run([self.bash(), "scripts/pj/upload_apk.sh", "t", apk], cwd=self.work, env=dict(env, PJ_APK_KEY=""), capture_output=True, text=True, timeout=30)
         self.assertNotEqual(refused.returncode, 0)  # no passphrase, no upload
 
     def test_fetch_apk_downloads_and_decrypts_the_release_file(self):
@@ -283,10 +283,10 @@ class PjTests(unittest.TestCase):
         pw = "pass-" + "z" * 24
         apk = self.make_apk()
         enc = self.tmp / "app.apk.enc"
-        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-in", str(apk), "-out", str(enc), "-pass", "env:ARTIFACT_PASSPHRASE"],
-                       env=dict(os.environ, ARTIFACT_PASSPHRASE=pw), check=True)
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-in", str(apk), "-out", str(enc), "-pass", "env:PJ_APK_KEY"],
+                       env=dict(os.environ, PJ_APK_KEY=pw), check=True)
         self.assertNotIn(b"fake debug apk", enc.read_bytes())  # what a release holds is unreadable
-        env = self.gh_env(ARTIFACT_PASSPHRASE=pw, FAKE_GH_ENC=str(enc), GH_REPO="owner/repo")
+        env = self.gh_env(PJ_APK_KEY=pw, FAKE_GH_ENC=str(enc), GH_REPO="owner/repo")
         outfile = self.work / "pj.apk"
         run = lambda e: subprocess.run([self.bash(), "scripts/pj/fetch_apk.sh", "pj-apk-test", "pj.apk"], cwd=self.work, env=e, capture_output=True, text=True, timeout=60)
         ok = run(env)
@@ -295,15 +295,15 @@ class PjTests(unittest.TestCase):
         self.assertIn("--pattern app.apk.enc", (self.tmp / "gh.log").read_text())
         self.assertNotIn(pw, ok.stdout + ok.stderr)
         outfile.unlink()
-        bad = run(dict(env, ARTIFACT_PASSPHRASE="wrong-" + "q" * 24))
+        bad = run(dict(env, PJ_APK_KEY="wrong-" + "q" * 24))
         self.assertNotEqual(bad.returncode, 0)  # a wrong passphrase leaves no APK behind
         self.assertFalse(outfile.exists() or (self.work / "pj.apk.part").exists())
-        self.assertNotEqual(run(dict(env, ARTIFACT_PASSPHRASE="")).returncode, 0)
+        self.assertNotEqual(run(dict(env, PJ_APK_KEY="")).returncode, 0)
 
     def test_workflow_wires_the_two_secrets_to_the_right_steps(self):
         wf = (ROOT / ".github/workflows/agent-testers.yml").read_text(encoding="utf-8")
         self.assertIn("LIVE_VIEW_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.LIVE_VIEW_KEY || '' }}", wf)
-        self.assertIn("ARTIFACT_PASSPHRASE: ${{ inputs.android_build != '' && secrets.ARTIFACT_PASSPHRASE || '' }}", wf)
+        self.assertIn("PJ_APK_KEY: ${{ inputs.android_build != '' && secrets.PJ_APK_KEY || '' }}", wf)
 
 
 if __name__ == "__main__":
