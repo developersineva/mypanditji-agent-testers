@@ -157,4 +157,7 @@ case "$PERSONA" in pj_*) touch "results/$PERSONA/watch.stop" ;; esac   # MyPandi
 # (not in results/, not uploaded); the workflow's next step encrypts it with its own secret, which this script never sees, and uploads
 # only the encrypted file. Never fails the run.
 case "$PERSONA" in pj_*) bash scripts/pj/appdata.sh pull "appdata.raw/$PERSONA.tar" || echo "::warning::$PERSONA: the app data was not saved: no returning visit for this person" ;; esac
+# MyPanditji: the phone's crash log goes into the (encrypted) results, so an app crash comes with its stack trace. Never fails the run.
+case "$PERSONA" in pj_*) { adb logcat -d -b crash > "results/$PERSONA/crash.log" 2>/dev/null; adb logcat -d -v time AndroidRuntime:E '*:S' >> "results/$PERSONA/crash.log" 2>/dev/null; } || true
+  [ -s "results/$PERSONA/crash.log" ] && echo "::warning::$PERSONA: the app wrote a crash log ($(grep -c 'FATAL EXCEPTION' "results/$PERSONA/crash.log" 2>/dev/null) fatal)" ;; esac
 echo "Agent finished (exit $CODE), $(find "results/$PERSONA" -type f | wc -l) files"
