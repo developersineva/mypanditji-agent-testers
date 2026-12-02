@@ -162,7 +162,9 @@ jobs:
           BUILD_ARGS: ${{ inputs.build_args }}
           BUILD_ARGS_SECRET: ${{ secrets.BUILD_ARGS }}
           ARTIFACT: ${{ inputs.apk_path }}
-          GH_TOKEN: ${{ github.token }}   # MyPanditji: android_build downloads the APK from a release of this private repo (contents: read)
+          GH_TOKEN: ${{ github.token }}   # MyPanditji: android_build downloads the encrypted APK from a release of this repo (contents: read)
+          # MyPanditji: only a custom android_build (scripts/pj/fetch_apk.sh) gets the passphrase; an automatic build of someone's source never does
+          ARTIFACT_PASSPHRASE: ${{ inputs.android_build != '' && secrets.ARTIFACT_PASSPHRASE || '' }}
           FRAMEWORK: ${{ inputs.framework }}   # through env, like the others: ${{ }} in run: is shell
         run: bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
       # Public: which source was built and the hash of the APK, nothing from inside it
@@ -358,6 +360,7 @@ jobs:
           PJ_SUPABASE_URL: ${{ startsWith(matrix.persona, 'pj_') && secrets.PJ_SUPABASE_URL || '' }}
           PJ_SUPABASE_ANON_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.PJ_SUPABASE_ANON_KEY || '' }}
           TESTER_KIT_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.TESTER_KIT_KEY || '' }}
+          LIVE_VIEW_KEY: ${{ startsWith(matrix.persona, 'pj_') && secrets.LIVE_VIEW_KEY || '' }}   # the live view's path is an HMAC under it
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
