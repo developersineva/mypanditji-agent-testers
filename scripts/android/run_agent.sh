@@ -153,4 +153,8 @@ if [ "${REPLAY_PATH:-false}" = true ]; then
   done
 fi
 case "$PERSONA" in pj_*) touch "results/$PERSONA/watch.stop" ;; esac   # MyPanditji: stops the tagger loop (scripts/pj/testerkit.py watch)
+# MyPanditji: keep this person's app data for a RETURNING visit (workflow input prev_run). Saved PLAIN to appdata.raw/ on the runner only
+# (not in results/, not uploaded); the workflow's next step encrypts it with its own secret, which this script never sees, and uploads
+# only the encrypted file. Never fails the run.
+case "$PERSONA" in pj_*) bash scripts/pj/appdata.sh pull "appdata.raw/$PERSONA.tar" || echo "::warning::$PERSONA: the app data was not saved: no returning visit for this person" ;; esac
 echo "Agent finished (exit $CODE), $(find "results/$PERSONA" -type f | wc -l) files"

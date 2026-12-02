@@ -81,12 +81,11 @@ on:
       replay_traces:
         description: "Experimental, Android: no agent. Replays the traces kept in this folder (<folder>/<persona>/*.trace.json) on each persona's phone, with no model (docs/replay.md)"
         default: ""
-      replay_times:
-        description: "With replay_traces: replays of each trace, the last one with the network of the tools closed"
-        type: number
-        default: 20
-      repair:
-        description: "With replay_traces, uses your model credit: when a trace does not replay as recorded, at most this many proposals of the agent for the step, each checked by ecr repair (docs/replay.md). Add ', public' to print the proposals (open-source apps only)"
+      prev_run:
+        description: "MyPanditji returning testers: id of an earlier run of this workflow. Each pj_* tester comes back with the app data that run saved (city, family, chats, same guest and device id). Empty = a fresh visit"
+        default: ""
+      revisit_tag:
+        description: "MyPanditji returning testers: release tag holding revisit.json.enc (made by scripts/pj/revisit_pack.py): what each person rated and asked for last time, told to them in the task. Empty = no such text"
         default: ""
 
 permissions:
@@ -325,11 +324,24 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
+      # MyPanditji returning testers (inputs prev_run / revisit_tag). Runs here, outside the emulator step, so the key and the token are never in
+      # the environment of the agent. Writes prev/appdata.tar and prev/revisit.json (decrypted, deleted by setup_phone.sh); no saved data = a fresh visit.
+      - name: Fetch the last visit (pj_* testers)
+        if: startsWith(matrix.persona, 'pj_') && (inputs.prev_run != '' || inputs.revisit_tag != '')
+        env:
+          PERSONA: ${{ matrix.persona }}
+          PREV_RUN: ${{ inputs.prev_run }}
+          REVISIT_TAG: ${{ inputs.revisit_tag }}
+          PJ_APPDATA_KEY: ${{ secrets.PJ_APPDATA_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash scripts/pj/appdata.sh fetch
+
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          ANTHROPIC_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.ANTHROPIC_API_KEY || '' }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.replay_traces == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          ANTHROPIC_API_KEY: ${{ inputs.replay_traces == '' && secrets.ANTHROPIC_API_KEY || '' }}
           PERSONA: ${{ matrix.persona }}
           DEVICE: ${{ matrix.device }}
           FONT_SCALE: ${{ matrix.font_scale }}
@@ -343,14 +355,13 @@ jobs:
           BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
-          LLM_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.LLM_API_KEY || '' }}
+          LLM_API_KEY: ${{ inputs.replay_traces == '' && secrets.LLM_API_KEY || '' }}
           BLOCK_HOSTS: ${{ inputs.block_hosts }}
           RECORD_VIDEO: ${{ inputs.record_video }}
           REPLAY_PATH: ${{ inputs.replay_path }}
           MAP: ${{ inputs.map }}
           REPLAY_TRACES: ${{ inputs.replay_traces }}
-          REPLAY_TIMES: ${{ inputs.replay_times }}
-          REPAIR: ${{ inputs.repair }}
+          PREV_RUN: ${{ startsWith(matrix.persona, 'pj_') && inputs.prev_run || '' }}   # setup_phone.sh: restore prev/appdata.tar when it is there
           REPLAY_CLOSED_GROUP: ${{ inputs.replay_traces != '' && 'noinet' || '' }}
           REPLAY_PARAMS: ${{ inputs.replay_traces != '' && secrets.REPLAY_PARAMS || '' }}
           APP_SOURCE: ${{ inputs.source_repo || github.repository }}
@@ -387,6 +398,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
+      # MyPanditji: the person's app data from the end of the visit (appdata.raw/, made by run_agent.sh), encrypted with PJ_APPDATA_KEY and
+      # only then uploaded, so the same person can come back (input prev_run). The plain tar is deleted here; no key = nothing uploaded.
+      - name: Encrypt the app data (pj_* testers)
+        if: always() && startsWith(matrix.persona, 'pj_') && inputs.replay_traces == ''
+        env:
+          PERSONA: ${{ matrix.persona }}
+          PJ_APPDATA_KEY: ${{ secrets.PJ_APPDATA_KEY }}
+        run: bash scripts/pj/appdata.sh encrypt-saved
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(matrix.persona, 'pj_') && inputs.replay_traces == ''
+        with: { name: "appdata-${{ matrix.persona }}", path: appdata.enc/, if-no-files-found: ignore, retention-days: 30 }
 
   ios:
     needs: [plan, build-ios]

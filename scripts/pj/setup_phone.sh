@@ -4,7 +4,9 @@
 #   1 clear the debug app  2 write the debug switches the app reads (live back end, the real guide engine, a NEW device id)
 #   3 India time  4 the person's gallery photos  5 the task text with the phone's clock  6 tag the new guest as a test account
 # Needs on the runner: PERSONA, APP_ID, PJ_SUPABASE_URL, PJ_SUPABASE_ANON_KEY, TESTER_KIT_KEY (the workflow passes them).
-# Nothing here prints a secret.
+# RETURNING visit (workflow input prev_run): when prev/appdata.tar is there (made by `appdata.sh fetch`), the person's saved app data is
+# put back instead of the new device id, India time stays, the guest is not tagged again (it was tagged on its first visit). Without
+# that file it is a fresh visit, and the log says so. Nothing here prints a secret.
 set -uo pipefail
 PKG=com.mypanditji.app.native
 adb() { command ${ADB:-adb} "$@"; }   # ADB is only set by the tests, which put a stand-in there
@@ -17,10 +19,25 @@ SRC=$(python3 -c 'import json,sys; print(next(p["source_id"] for p in json.load(
   || { echo "::error::pj setup: $PERSONA is not in personas.json"; exit 1; }
 mkdir -p "results/$PERSONA"
 
-# 1 + 2: a clean app and the debug switches (a debug build only: a release build has no switch and always uses these values)
+# 1: a clean app
 adb shell am force-stop "$PKG"
 adb shell pm clear "$PKG" >/dev/null
-AID=$(openssl rand -hex 8)   # a new "phone" to the server: the free first answer and per-phone limits start fresh, like a new install
+
+# returning visit: the saved app data goes back in before the app ever opens (the device id and debug switches are inside it)
+RETURNING=0
+if [ -n "${PREV_RUN:-}" ] && [ -s prev/appdata.tar ]; then
+  if bash scripts/pj/appdata.sh push prev/appdata.tar; then RETURNING=1
+  else echo "::warning::pj setup: the saved app data of $PERSONA could not be put back: FRESH visit"; adb shell pm clear "$PKG" >/dev/null; fi
+elif [ -n "${PREV_RUN:-}" ]; then
+  echo "::warning::pj setup: no saved app data for $PERSONA from run $PREV_RUN: FRESH visit"
+fi
+rm -f prev/appdata.tar   # the plain data does not stay on the runner
+export RETURNING
+
+# 2: the debug switches the app reads (live back end, the real guide engine, a NEW device id: a new "phone" to the server, so the free
+# first answer and per-phone limits start fresh, like a new install). A debug build only: a release build has no switch.
+if [ "$RETURNING" = 0 ]; then
+AID=$(openssl rand -hex 8)
 KV=$(mktemp)
 printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' \
   '    <string name="v2.engine">persona</string>' '    <string name="v2.backend">live</string>' \
@@ -36,6 +53,10 @@ write_switches() {
 if ! write_switches; then   # run-as can refuse while adbd is root (run_agent.sh may have run `adb root` for the language)
   adb unroot >/dev/null 2>&1; adb wait-for-device; sleep 2
   write_switches || { echo "::error::pj setup: the debug switches were not written (is this a debug build?)"; exit 1; }
+fi
+echo "pj setup: FRESH visit (new guest, new device id)"
+else
+echo "pj setup: RETURNING visit (saved app data restored: same guest, same device id, nothing tagged again)"
 fi
 
 # 3: India time (the app and the guide read the phone's clock)
@@ -55,11 +76,14 @@ done
 
 # 5: the task text, with the phone's clock
 python3 scripts/pj/make_task.py || exit 1
+rm -f prev/revisit.json
 
-# 6: tag the guest as a test account the moment it exists (the new app makes it only after the opening pages: language, topic, pandit)
+# 6: tag the new guest as a test account the moment it exists (the new app makes it only after the opening pages: language, topic, pandit)
 rm -f "results/$PERSONA/watch.stop"
 # its lines ("guest tagged ...") go to the job log as well as to results/<id>/watch.log; run_agent.sh stops it at the end
-( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
+if [ "$RETURNING" = 0 ]; then   # a returning guest was tagged on its first visit
+  ( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
+fi
 # 7: the live view, for the founder to watch this phone (never blocks for more than two minutes, never fails the run)
 [ -n "${PJ_NO_LIVEVIEW:-}" ] || timeout 120 bash scripts/pj/liveview.sh || true   # the tests set PJ_NO_LIVEVIEW
 echo "pj setup done for $PERSONA ($SRC)"
