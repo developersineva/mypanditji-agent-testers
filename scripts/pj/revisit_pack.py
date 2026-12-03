@@ -10,6 +10,9 @@ used: the overall score line of its scorecard and the whole of section 8 ("What 
 
 The JSON (one entry per runner persona) is encrypted with PJ_APPDATA_KEY (env; never printed) and uploaded as the release asset
 revisit.json.enc under <tag> (the release is created if it is not there). The workflow input revisit_tag is that tag.
+--where <file.json> ({"pj_karan": "text"}) adds, per person, where the makers put last time's change in this build, so the
+tester finds it (round 8: testers who could not find the change rated as if nothing had changed). It is added to the end of
+"asked", the part make_task.py shows, so the runner needs no change. A name in the file that has no notes is an error.
 --dry prints the JSON and uploads nothing. GH is only set by the tests, which put a stand-in there.
 """
 import argparse
@@ -76,8 +79,8 @@ def persona_of(sid):
     return "pj_" + sid.rsplit("_", 1)[0]  # karan_f -> pj_karan, the same rule as make_task.py
 
 
-def build(pattern):
-    """({persona: entry}, [problems]) from every folder the glob matches."""
+def build(pattern, where=None):
+    """({persona: entry}, [problems]) from every folder the glob matches; where = {persona: where the change is now}."""
     pack, problems = {}, []
     folders = sorted(p for p in glob.glob(pattern) if os.path.isdir(p))
     if not folders:
@@ -96,8 +99,12 @@ def build(pattern):
         except ValueError as e:
             problems.append(f"{folder}: {e}")
             continue
+        if (where or {}).get(persona):
+            asked += "\n\nWhere the makers say it is in the app now: " + where[persona].strip()
         pack[persona] = {"visit": n + 1, "score": score, "asked": asked,
                          "text": f"visit {n + 1}; last time you rated {score}/10 and asked for: {asked}"}
+    for persona in sorted(set(where or {}) - set(pack)):
+        problems.append(f"--where names {persona}, who has no notes in {pattern}")
     return pack, problems
 
 
@@ -149,8 +156,10 @@ def main(argv=None):
     ap.add_argument("tag")
     ap.add_argument("--repo", default=DEFAULT_REPO)
     ap.add_argument("--dry", action="store_true", help="print the JSON, upload nothing")
+    ap.add_argument("--where", help="JSON file {persona: where the change is in this build}")
     a = ap.parse_args(argv)
-    pack, problems = build(a.round_dir_glob)
+    where = json.loads(Path(a.where).read_text(encoding="utf-8")) if a.where else None
+    pack, problems = build(a.round_dir_glob, where)
     for p in problems:
         print("skipped:", p, file=sys.stderr)
     if not pack:

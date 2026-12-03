@@ -583,6 +583,20 @@ not part of the ask
         self.assertEqual(json.loads(out.stdout[out.stdout.index("{\n"):]), pack)
         self.assertFalse((self.tmp / "gh.log").exists())
 
+    def test_revisit_pack_adds_where_the_change_is(self):
+        glob_ = self.rounds()
+        pack, problems = self.load_pack().build(glob_, {"pj_anjali": "Kundli page, top: 'Kundli PDF · 70 credits' ", "pj_nobody": "x"})
+        a = pack["pj_anjali"]
+        self.assertTrue(a["asked"].startswith('1. A "PDF / WhatsApp" button'))  # last time's ask stays first and whole
+        self.assertTrue(a["asked"].endswith("\n\nWhere the makers say it is in the app now: Kundli page, top: 'Kundli PDF · 70 credits'"))
+        self.assertNotIn("Where the makers", pack["pj_nandini"]["asked"])  # no line for someone the file does not name
+        self.assertTrue(any("pj_nobody" in p for p in problems))  # a name with no notes is said, not dropped quietly
+        w = self.tmp / "where.json"
+        w.write_text(json.dumps({"pj_nandini": "Home, top card"}), encoding="utf-8")
+        out = self.py("revisit_pack.py", glob_, "t", "--dry", "--where", str(w), **self.gh_env())
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("Where the makers say it is in the app now: Home, top card", json.loads(out.stdout[out.stdout.index("{\n"):])["pj_nandini"]["asked"])
+
     def test_revisit_pack_uploads_only_the_encrypted_file(self):
         self.need_openssl()
         glob_ = self.rounds()
