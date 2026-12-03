@@ -76,7 +76,7 @@ if a[:2] == ["release", "download"]:
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.environ["FAKE_GH_REVISIT"] if name == "revisit.json.enc" else os.environ["FAKE_GH_ENC"], os.path.join(d, name))
 elif a[:2] == ["run", "download"]:
-    if os.environ.get("FAKE_GH_NO_ARTIFACT"):
+    if os.environ.get("FAKE_GH_NO_ARTIFACT") or os.environ.get("FAKE_GH_DOWNLOAD_FAILS"):
         sys.exit(1)
     d = win(a[a.index("-D") + 1])
     os.makedirs(d, exist_ok=True)
@@ -85,6 +85,8 @@ elif a[:2] == ["release", "view"]:
     sys.exit(1 if os.environ.get("FAKE_GH_NO_RELEASE") else 0)
 elif a[:2] == ["release", "upload"]:
     shutil.copy(win(a[3]), os.environ["FAKE_GH_UPLOADED"])
+elif a[0] == "api" and "/artifacts?name=" in a[1]:
+    print(0 if os.environ.get("FAKE_GH_NO_ARTIFACT") else 1)
 elif a[0] == "api" and a[-1].endswith("/jobs?per_page=100"):
     print(json.dumps([{"jobs": [{"id": 1, "name": "build"}, {"id": 2, "name": "android (pj_karan, 34)"}, {"id": 3, "name": "android (pj_nandini, 34)"}]}]))
 elif a[0] == "api" and a[-1].endswith("/jobs/2/logs"):
@@ -435,6 +437,14 @@ class PjTests(unittest.TestCase):
         self.assertIn("FRESH visit", out.stdout)
         self.assertFalse((self.work / "prev/appdata.tar").exists())
         self.assertTrue((self.work / "prev/revisit.json").exists())
+        # the artifact is there but GitHub refuses the download (round 8: "503 Egress is over the account limit"): retried,
+        # then the job stops instead of a fresh visit that would lose the person's data
+        out = self.appdata("fetch", PERSONA="pj_karan", PREV_RUN="555", FAKE_GH_DOWNLOAD_FAILS="1", APPDATA_RETRY_WAITS="0 0", **e)
+        self.assertNotEqual(out.returncode, 0)
+        self.assertNotIn("FRESH visit", out.stdout)
+        self.assertIn("could not be downloaded (3 tries", out.stderr)
+        self.assertFalse((self.work / "prev/appdata.tar").exists())
+        self.assertEqual((self.tmp / "gh.log").read_text().count("artifacts?name=appdata-pj_karan"), 4)  # 3 here + 1 above
         # a wrong or missing key stops the job instead of making a visit with the wrong story
         for k in ("wrong-" + "w" * 24, ""):
             out = self.appdata("fetch", PERSONA="pj_karan", PREV_RUN="555", key=k, **e)

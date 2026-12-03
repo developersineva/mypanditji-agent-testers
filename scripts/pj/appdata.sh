@@ -99,11 +99,25 @@ case "$cmd" in
     have_key || { echo "::error::appdata: PJ_APPDATA_KEY is empty: a returning visit cannot read its saved data" >&2; exit 1; }
     T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
     if [ -n "${PREV_RUN:-}" ]; then
-      if gh run download "$PREV_RUN" ${repo:+--repo "$repo"} -n "appdata-$p" -D "$T/a" >/dev/null 2>&1 && [ -s "$T/a/appdata.tar.enc" ]; then
+      # A failed download is not "no saved data": GitHub can refuse artifact downloads for a while ("503 Egress is over the
+      # account limit", round 8). Retry, and ask whether the artifact exists; only a missing one makes a fresh visit.
+      R=$repo; [ -n "$R" ] || R='{owner}/{repo}'
+      got=""; n=""; tries=0
+      for w in 0 ${APPDATA_RETRY_WAITS:-20 60 120}; do
+        [ "$w" = 0 ] || sleep "$w"
+        tries=$((tries + 1)); rm -rf "$T/a"
+        if gh run download "$PREV_RUN" ${repo:+--repo "$repo"} -n "appdata-$p" -D "$T/a" >/dev/null 2>&1 && [ -s "$T/a/appdata.tar.enc" ]; then got=1; break; fi
+        n=$(gh api "repos/$R/actions/runs/$PREV_RUN/artifacts?name=appdata-$p" --jq '[.artifacts[] | select(.expired | not)] | length' 2>/dev/null | tr -d '[:space:]')
+        [ "$n" = 0 ] && break
+      done
+      if [ -n "$got" ]; then
         dec "$T/a/appdata.tar.enc" prev/appdata.tar tar || exit 1
         echo "appdata: $p comes back with the app data of run $PREV_RUN"
-      else
+      elif [ "$n" = 0 ]; then
         echo "::warning::appdata: no saved app data for $p in run $PREV_RUN (that visit did not save it, or it is older than 30 days): $p makes a FRESH visit"
+      else
+        echo "::error::appdata: appdata-$p is in run $PREV_RUN but could not be downloaded ($tries tries; GitHub's artifact limit?): stopping rather than a FRESH visit that would lose $p's data. Re-run this job later." >&2
+        exit 1
       fi
     fi
     if [ -n "${REVISIT_TAG:-}" ]; then

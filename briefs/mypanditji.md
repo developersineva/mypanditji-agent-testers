@@ -22,6 +22,7 @@ finger, through these commands (`<ID>` is your ID, for example `pj_karan`):
 | Delete (5 times) | `adb shell input keyevent 67 67 67 67 67` |
 | Scroll down | `adb shell input swipe 540 1300 540 900 900` (a finger-like drag of about 400 pixels; change the numbers to scroll somewhere else or further) |
 | Scroll up | `adb shell input swipe 540 900 540 1300 900` |
+| Hide the keyboard | `python3 scripts/android/hide_keyboard.py`. It closes the keyboard only if it is open. Never press Back just to hide the keyboard: when it has already closed, Back leaves the screen. |
 | Back | `adb shell input keyevent KEYCODE_BACK` |
 | Wait (at most 60 seconds) | `sleep 20`. An answer can take 10 to 40 seconds to come. Take a picture after it. |
 | Pay (see "Money") | `python3 scripts/pj/testerkit.py pay 49` |
