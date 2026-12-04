@@ -27,6 +27,16 @@ Deno.test('tag: only a new anonymous guest, keeps other metadata', () => {
   assert.equal(decideTag(guest(), undefined, NOW).ok, false);
 });
 
+Deno.test('tag: a returning guest already tagged for the same tester passes at any age; nobody else does', () => {
+  const back = decideTag(guest({ created_at: ago(24 * 9), user_metadata: { test: TEST_TAG, tester: 'karan_f', real210: true, x: 1 } }), 'karan_f', NOW);
+  assert.ok(back.ok && back.meta.test === TEST_TAG && back.meta.tester === 'karan_f' && back.meta.x === 1);
+  const other = decideTag(guest({ created_at: ago(24 * 9), user_metadata: { test: TEST_TAG, tester: 'riya_f' } }), 'karan_f', NOW);
+  assert.ok(!other.ok && other.reason === 'tagged_for_another_tester');
+  const old = decideTag(guest({ created_at: ago(24 * 9), user_metadata: { test: 'other', tester: 'karan_f' } }), 'karan_f', NOW);
+  assert.ok(!old.ok && old.reason === 'not_a_new_guest'); // an old guest never tagged by us stays refused
+  assert.equal(decideTag(guest({ is_anonymous: false, created_at: ago(24 * 9), user_metadata: { test: TEST_TAG, tester: 'karan_f' } }), 'karan_f', NOW).ok, false);
+});
+
 Deno.test('grant: only a tagged guest', () => {
   const r = decideGrant(guest(), 49, 'k1x', 0, new Set());
   assert.ok(!r.ok && r.reason === 'not_a_test_guest' && r.status === 403);
@@ -43,7 +53,8 @@ Deno.test('grant: packs, chunks and refs', () => {
   for (const bad of [undefined, '', 'a', 'x y z', 'a'.repeat(41), "k';--"]) assert.equal(decideGrant(tagged(), 49, bad, 0, new Set()).ok, false);
 });
 
-Deno.test('grant: the 40,000 cap, and a retry never trips it', () => {
+Deno.test('grant: the 100,000 cap, and a retry never trips it', () => {
+  assert.equal(CAP, 100000);
   assert.equal(decideGrant(tagged(), 49, 'k1x', CAP - 100, new Set()).ok, true); // exactly at the cap
   const over = decideGrant(tagged(), 49, 'k1x', CAP - 99, new Set());
   assert.ok(!over.ok && over.reason === 'budget' && over.status === 409);

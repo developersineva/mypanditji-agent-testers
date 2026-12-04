@@ -2,7 +2,7 @@
 // index.ts does the I/O. Same rules as tools/ai-testers/tag.py and grant.cjs of the founder's own kit.
 
 export const TEST_TAG = 'p210_clients';
-export const CAP = 40000; // credits in all under ref prefix `p210_clients:` (founder 1 Dec 2026), same as grant.cjs
+export const CAP = 100000; // credits in all under ref prefix `p210_clients:` (founder: 40,000 on 1 Dec 2026, 1 lakh on 4 Dec 2026)
 export const TAG_WINDOW_MS = 6 * 60 * 60 * 1000; // only a guest made in the last 6 hours can be tagged
 export const MAX_LOT = 1000; // credits_grant_lot is called with at most this much at a time, like phone.py
 export const LOT_DAYS = 30;
@@ -36,6 +36,12 @@ export function decideTag(user: KitUser, tester: unknown, now: number):
   | Fail {
   if (!validTester(tester)) return fail(400, 'bad_tester');
   if (!user.is_anonymous) return fail(403, 'not_anonymous');
+  // A returning tester's restored guest is days old but was tagged on its first visit: the same tag again is no new grant of
+  // trust, so it passes at any age (founder 4 Dec 2026: round 8 refused all six returning testers who chose a pack).
+  const meta = user.user_metadata ?? {};
+  if (meta.test === TEST_TAG) {
+    return meta.tester === tester ? { ok: true, meta: { ...meta } } : fail(403, 'tagged_for_another_tester');
+  }
   const made = Date.parse(user.created_at ?? '');
   if (!Number.isFinite(made) || now - made > TAG_WINDOW_MS || made - now > 60_000) return fail(403, 'not_a_new_guest');
   return { ok: true, meta: { ...(user.user_metadata ?? {}), test: TEST_TAG, tester, real210: true } };

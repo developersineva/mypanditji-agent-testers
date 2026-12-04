@@ -1,6 +1,7 @@
 // tester-kit: test-only. Lets a CI emulator do what the founder's tools/ai-testers/tag.py and grant.cjs do on his PC:
-//   POST {action:'tag',   tester:'karan_f'}   marks the caller (an anonymous guest made in the last 6 h) as a TEST account
-//   POST {action:'grant', pack:49, key:'...'} gives that tagged guest a free gift credit lot (30 days), capped at 40,000 credits in all
+//   POST {action:'tag',   tester:'karan_f'}   marks the caller (an anonymous guest made in the last 6 h, or one already tagged
+//                                             for the same tester on an earlier visit) as a TEST account
+//   POST {action:'grant', pack:49, key:'...'} gives that tagged guest a free gift credit lot (30 days), capped at 100,000 credits in all
 // Two checks on every call: the caller's own session token (it names the user: an id in the body is never read) AND the header
 // x-tester-kit-key equal to the secret TESTER_KIT_KEY. With no secret set, the function refuses everything.
 // The service role is used inside this function only. Decision rules: logic.ts (run `deno test` there).
