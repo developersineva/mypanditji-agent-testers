@@ -49,15 +49,26 @@ case "$cmd" in
 
   pull)
     out=${1:?usage: appdata.sh pull <out.tar>}
+    # 5 Dec: a bare force-stop could kill the app while SharedPreferences.apply() was still writing, leaving only
+    # pj.kv.xml.bak, so the data was refused and the tester came back FRESH (Ritika, Riya, Deepa, Santosh, Alok ...).
+    # HOME first: the activity stops, and Android waits for pending prefs writes on stop; then force-stop.
+    adb shell input keyevent KEYCODE_HOME >/dev/null 2>&1 || true
+    sleep 3
     adb shell am force-stop "$PKG"
     # only the folders that exist (a missing one would stop tar); cache and the lib link are not the person's data
     grab() { adb exec-out "run-as $PKG sh -c 'tar cf - \$(ls -d shared_prefs databases files datastore 2>/dev/null)'" > "$out.part" 2>/dev/null; }
+    has_kv() { tar tf - <"$out.part" 2>/dev/null | grep -qE '(^|/)shared_prefs/pj\.kv\.xml$'; }
     mkdir -p "$(dirname "$out")"
     grab
     if ! tar tf - <"$out.part" >/dev/null 2>&1; then retry_unroot; grab; fi
     if ! tar tf - <"$out.part" >/dev/null 2>&1; then rm -f "$out.part"; echo "appdata: could not read the app's data (is this a debug build?)" >&2; exit 1; fi
+    # only the backup copy survived an interrupted write: put it back in place inside the app, then read again
+    if ! has_kv && tar tf - <"$out.part" 2>/dev/null | grep -qE '(^|/)shared_prefs/pj\.kv\.xml\.bak$'; then
+      adb shell "run-as $PKG cp shared_prefs/pj.kv.xml.bak shared_prefs/pj.kv.xml" >/dev/null 2>&1 && grab
+      has_kv && echo "appdata: pj.kv.xml restored from its .bak before saving"
+    fi
     # the device id must travel with the data, or the server sees a different phone
-    tar tf - <"$out.part" | grep -qE '(^|/)shared_prefs/pj\.kv\.xml$' \
+    has_kv \
       || { rm -f "$out.part"; echo "appdata: the saved data has no shared_prefs/pj.kv.xml (the device-id switch): not keeping it" >&2; exit 1; }
     mv "$out.part" "$out"
     echo "appdata: saved $(wc -c <"$out" | tr -d ' ') bytes of app data"
