@@ -470,7 +470,7 @@ class PjTests(unittest.TestCase):
         self.assertIn("cmd alarm set-timezone Asia/Kolkata", log)  # India time stays
         self.assertFalse((self.tmp / "pushed").exists())  # no new device id is written ...
         self.assertIn("feedfacecafe1234", (self.tmp / "kv").read_text())  # ... the saved one is the one the app reads
-        self.assertFalse((self.work / "results/pj_karan/watch.log").exists())  # the guest is not tagged again
+        self.assertTrue((self.work / "results/pj_karan/watch.log").exists())  # the guest is tagged again (saved data may hold none)
         task = (self.work / "results/pj_karan/task.txt").read_text(encoding="utf-8")
         self.assertIn("This is a LATER visit (visit 2)", task)
         self.assertIn("results/pj_karan/visit2.md", task)

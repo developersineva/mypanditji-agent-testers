@@ -5,7 +5,7 @@
 #   3 India time  4 the person's gallery photos  5 the task text with the phone's clock  6 tag the new guest as a test account
 # Needs on the runner: PERSONA, APP_ID, PJ_SUPABASE_URL, PJ_SUPABASE_ANON_KEY, TESTER_KIT_KEY (the workflow passes them).
 # RETURNING visit (workflow input prev_run): when prev/appdata.tar is there (made by `appdata.sh fetch`), the person's saved app data is
-# put back instead of the new device id, India time stays, the guest is not tagged again (it was tagged on its first visit). Without
+# put back instead of the new device id, India time stays, the guest is tagged again (harmless; needed when the saved data holds no guest). Without
 # that file it is a fresh visit, and the log says so. Nothing here prints a secret.
 set -uo pipefail
 PKG=com.mypanditji.app.native
@@ -56,7 +56,7 @@ if ! write_switches; then   # run-as can refuse while adbd is root (run_agent.sh
 fi
 echo "pj setup: FRESH visit (new guest, new device id)"
 else
-echo "pj setup: RETURNING visit (saved app data restored: same guest, same device id, nothing tagged again)"
+echo "pj setup: RETURNING visit (saved app data restored: same guest, same device id, guest tagged again)"
 fi
 
 # 3: India time (the app and the guide read the phone's clock)
@@ -81,9 +81,9 @@ rm -f prev/revisit.json
 # 6: tag the new guest as a test account the moment it exists (the new app makes it only after the opening pages: language, topic, pandit)
 rm -f "results/$PERSONA/watch.stop"
 # its lines ("guest tagged ...") go to the job log as well as to results/<id>/watch.log; run_agent.sh stops it at the end
-if [ "$RETURNING" = 0 ]; then   # a returning guest was tagged on its first visit
-  ( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
-fi
+# Also on a RETURNING visit (round 14, Deepa): saved data from a visit whose agent never ran holds no guest yet, so the guest made today
+# was never tagged, and every test-only path (the Vastu plan read for credits) refused it as a real free user. Tagging again is safe.
+( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
 # 7: the live view, for the founder to watch this phone (never blocks for more than two minutes, never fails the run)
 [ -n "${PJ_NO_LIVEVIEW:-}" ] || timeout 120 bash scripts/pj/liveview.sh || true   # the tests set PJ_NO_LIVEVIEW
 echo "pj setup done for $PERSONA ($SRC)"
