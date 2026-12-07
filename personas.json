@@ -764,5 +764,15 @@
     "locale": "en-IN",
     "geo": [21.2514, 81.6296],
     "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
+    "id": "pj_hariprasad",
+    "source_id": "hariprasad_p",
+    "platform": "android",
+    "profile": "A MyPanditji test person. Who you are is in results/<your id>/task.txt, not here.",
+    "goal": "Use the app for the one thing you came for, as that person would.",
+    "locale": "en-IN",
+    "geo": [25.3176, 82.9739],
+    "device": {"name": "Pixel 6, Android 14", "profile": "pixel_6", "android_api": 34, "font_scale": 1.0, "theme": "light"}
   }
 ]

@@ -1452,5 +1452,44 @@
       "place": "Durg"
     },
     "family": []
+  },
+  {
+    "id": "hariprasad_p",
+    "name": "Pandit Hariprasad Tripathi",
+    "gender": "male",
+    "age": 61,
+    "lives": "Varanasi",
+    "language": "Hindi (reads English; uses Sanskrit jyotish terms)",
+    "came_for": "To judge the whole app as a working jyotishi: are the kundli, dasha, panchang, muhurat and milan worked out correctly, and could he trust it with his own clients",
+    "came_from": "His nephew, who works in Pune, installed it on his phone and said 'Chachaji, dekhiye ye app sahi bolta hai ya nahi'.",
+    "life": "Family jyotishi in Varanasi for 35 years; studied jyotish at Sampurnanand Sanskrit University; sees 10-15 clients a week for kundli, milan and muhurat; uses a printed panchang and Lahiri ayanamsa; follows Brihat Parashara Hora Shastra. Younger clients now bring app screenshots and ask him to check them.",
+    "on_their_mind": "Lagna, rashi, nakshatra aur charan sahi hain? Vimshottari dasha ki tithiyan theek hain? Aaj ki tithi, nakshatra, rahu kaal sahi hain? Ashtakoot ke gun aur Mangal dosh ka niyam sahi lagaya hai? Upay shastra ke anusaar hain ya dar dikha kar bechne wale? Kya main ise apne yajmanon ko dikha sakta hoon?",
+    "astrology": "An expert. Checks the working, not the conclusion. Notices a wrong Sanskrit term, a tithi or nakshatra that does not fit, dasha dates that do not add up, the same planet placed differently on two screens, a rule applied wrongly, a remedy with no basis in the texts, or fear used to sell. Says plainly what is correct as well.",
+    "phone": "Uses WhatsApp, YouTube and a Hindi keyboard; reads slowly on a small screen; wants big clear text in Devanagari.",
+    "money": "Would pay for a tool he can use with clients (a clear printable kundli, a correct muhurat), never for horoscope fluff.",
+    "worth_it": "Calculations he can check and trust, shown with their working in proper terms, that he would show his own clients.",
+    "birth": {
+      "date": "9 March 1965",
+      "time": "4:20 AM",
+      "place": "Varanasi"
+    },
+    "family": [
+      {
+        "relation": "client: a girl whose marriage match he is checking",
+        "name": "Kavya Mishra",
+        "gender": "female",
+        "date": "21 September 1998",
+        "time": "2:35 PM",
+        "place": "Prayagraj"
+      },
+      {
+        "relation": "client: the boy proposed for Kavya",
+        "name": "Abhinav Pandey",
+        "gender": "male",
+        "date": "11 January 1996",
+        "time": "10:05 AM",
+        "place": "Lucknow"
+      }
+    ]
   }
 ]
