@@ -84,6 +84,11 @@ rm -f "results/$PERSONA/watch.stop"
 # Also on a RETURNING visit (round 14, Deepa): saved data from a visit whose agent never ran holds no guest yet, so the guest made today
 # was never tagged, and every test-only path (the Vastu plan read for credits) refused it as a real free user. Tagging again is safe.
 ( python3 scripts/pj/testerkit.py watch 2>&1 | tee -a "results/$PERSONA/watch.log" ) &
+# 6b: the screen is awake, unlocked and stays on before the app opens. Round 22: the first picture of Alok, Santosh and Sunil was pure
+# black (every pixel 0,0,0, no status bar), i.e. the emulator's display was not drawn, and they marked the app down for a black screen.
+adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+adb shell svc power stayon true >/dev/null 2>&1 || true
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
 # 7: the live view, for the founder to watch this phone (never blocks for more than two minutes, never fails the run)
 [ -n "${PJ_NO_LIVEVIEW:-}" ] || timeout 120 bash scripts/pj/liveview.sh || true   # the tests set PJ_NO_LIVEVIEW
 echo "pj setup done for $PERSONA ($SRC)"
